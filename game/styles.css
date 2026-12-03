@@ -1,0 +1,97 @@
+/* Sunny Day GP — Festival Edition: HUD styling.
+   Dark translucent glass panels, white text, one huge speed number. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1526; }
+body { font-family: Arial, Helvetica, sans-serif; color: #fff; }
+#wrap { position: relative; width: 100vw; height: 100vh; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.panel {
+  position: absolute;
+  background: rgba(10, 20, 38, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 10px 14px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+}
+.hud-tl { top: 14px; left: 14px; min-width: 148px; }
+.hud-tl .big { font-size: 21px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.25; }
+.hud-tl .pos { font-size: 17px; font-weight: 800; color: #7CFC9A; }
+
+.pill {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  background: rgba(10, 20, 38, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px; padding: 8px 22px; z-index: 5;
+  font-size: 15px; font-weight: 800; letter-spacing: 2px;
+}
+.hud-tr { top: 14px; right: 14px; padding: 8px; }
+.hud-tr .map-n { font-size: 13px; font-weight: 800; padding: 0 4px 2px; }
+#minimap { display: block; border-radius: 6px; }
+.map-label { font-size: 11px; letter-spacing: 1px; text-align: center; padding-top: 4px; color: #cfe3ff; }
+
+.hud-bl { bottom: 16px; left: 14px; padding: 10px 16px 12px; }
+#hud-speed { font-size: 62px; font-weight: 900; line-height: 0.95; }
+.hud-bl .unit { font-size: 17px; font-weight: 700; color: #cfe3ff; }
+.hud-bl .gear { font-size: 16px; font-weight: 800; color: #FFD23F; margin-top: 2px; letter-spacing: 1px; }
+
+.hud-bc {
+  bottom: 16px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+}
+.chip {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; padding: 4px 10px;
+}
+.chip.soft { background: #E10600; border-color: #E10600; }
+.fuel-txt { font-size: 13px; font-weight: 800; }
+.fuel {
+  display: inline-block; width: 92px; height: 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25); overflow: hidden;
+}
+#fuel-fill { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #7CFC9A, #22C55E); }
+.drs {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.5px;
+  background: #475569; border-radius: 999px; padding: 5px 12px;
+}
+
+.hud-br { bottom: 16px; right: 14px; text-align: right; font-size: 13px; font-weight: 700; line-height: 1.5; }
+.hud-br .hint { font-size: 11px; font-weight: 400; color: #cfe3ff; }
+
+#countdown {
+  position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 150px; font-weight: 900; color: #fff;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.55); z-index: 6; pointer-events: none;
+}
+
+#finish-overlay {
+  position: absolute; inset: 0; display: none; z-index: 8;
+  flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: rgba(8, 16, 32, 0.45);
+}
+#finish-text { font-size: 54px; font-weight: 900; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+#again {
+  font-size: 18px; font-weight: 800; color: #fff; cursor: pointer;
+  background: #E10600; border: none; border-radius: 999px; padding: 12px 28px;
+}
+
+#touch { display: none; }
+@media (pointer: coarse) {
+  #touch {
+    display: block; position: absolute; left: 0; right: 0; bottom: 84px; z-index: 7;
+    pointer-events: none;
+  }
+  .tbtn {
+    position: absolute; pointer-events: auto; user-select: none;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(10, 20, 38, 0.6); border: 1px solid rgba(255, 255, 255, 0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+  }
+  #t-left { left: 18px; bottom: 0; }
+  #t-right { left: 96px; bottom: 0; }
+  #t-gas { right: 18px; bottom: 0; background: rgba(34, 197, 94, 0.55); }
+  #t-brake { right: 96px; bottom: 0; background: rgba(225, 6, 0, 0.55); }
+}

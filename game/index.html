@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sunny Day GP — Festival Edition</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+
+  <div class="panel hud-tl">
+    <div id="hud-lap" class="big">LAP 1/3</div>
+    <div id="hud-time" class="big">00:00.000</div>
+    <div id="hud-pos" class="pos">POS 3/4</div>
+  </div>
+
+  <div class="pill hud-tc"><span id="hud-sector">SECTOR 1</span></div>
+
+  <div class="panel hud-tr">
+    <div class="map-n">N</div>
+    <canvas id="minimap" width="200" height="132"></canvas>
+    <div class="map-label">SUNNY DAY GP &middot; 3 LAPS</div>
+  </div>
+
+  <div class="panel hud-bl">
+    <span id="hud-speed">0</span><span class="unit"> km/h</span>
+    <div id="hud-gear" class="gear">GEAR 1</div>
+  </div>
+
+  <div class="panel hud-bc">
+    <span class="chip soft">SOFT</span>
+    <span class="chip">MEDIUM</span>
+    <span class="chip">HARD</span>
+    <span id="hud-fuel" class="fuel-txt">FUEL 100%</span>
+    <span class="fuel"><span id="fuel-fill"></span></span>
+    <span id="hud-drs" class="drs">DRS</span>
+  </div>
+
+  <div class="panel hud-br">
+    <div>[A] DRS &middot; [RB] ERS: <span id="hud-ers">ERS: 54%</span></div>
+    <div class="hint">Arrows / WASD to drive &middot; R restart</div>
+  </div>
+
+  <div id="countdown"></div>
+
+  <div id="finish-overlay">
+    <div id="finish-text">FINISH!</div>
+    <button id="again">RACE AGAIN (R)</button>
+  </div>
+
+  <div id="touch">
+    <div class="tbtn" id="t-left">&#9664;</div>
+    <div class="tbtn" id="t-right">&#9654;</div>
+    <div class="tbtn gas" id="t-gas">GAS</div>
+    <div class="tbtn brake" id="t-brake">BRAKE</div>
+  </div>
+</div>
+
+<script src="src/math3d.js"></script>
+<script src="src/track.js"></script>
+<script src="src/car.js"></script>
+<script src="src/rivals.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+<script src="src/shots.js"></script>
+</body>
+</html>
